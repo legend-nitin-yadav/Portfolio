@@ -36,7 +36,9 @@
   train.setAttribute('aria-expanded','false');
   document.body.append(cars,coach,train,menu);
   const ride = menu.querySelector('.ride');
-  let moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The Portfolio Express is intentionally always in motion. The panel can open
+  // without interrupting the route animation.
+  let moving = true;
   let trackLength, distance, last=0;
   function place() {
     train.style.offsetDistance=distance+'px';
@@ -66,8 +68,8 @@
     document.body.classList.toggle('train-expanded',open);
     train.classList.toggle('is-expanded',open);
     train.setAttribute('aria-expanded',String(open));
-    ride.textContent=moving?'Park train':'Start train';
-    if(open) menu.querySelector('a').focus({preventScroll:true});
+    ride.textContent='Keep train moving';
+    if(open) menu.querySelector('.assistant-choices button').focus({preventScroll:true});
     else train.focus({preventScroll:true});
   }
   train.onclick=()=>toggle(menu.hidden);
@@ -76,15 +78,14 @@
     const destinations={home:'/',work:'/work.html',services:'/#services',contact:'/#contact'};
     window.location.href=destinations[button.dataset.go];
   });
-  ride.onclick=()=>{moving=!moving;toggle(false);train.blur()};
-  menu.querySelector('nav').onclick=()=>toggle(false);
+  ride.onclick=()=>{toggle(false);train.blur()};
+  menu.querySelector('.assistant-choices').onclick=e=>{if(e.target.closest('button')) e.stopPropagation()};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)toggle(false)});
   document.addEventListener('pointerdown',e=>{
     if(!menu.hidden&&!menu.contains(e.target)&&!train.contains(e.target))toggle(false);
   });
   function move(now) {
-    if(moving && menu.hidden && !train.matches(':focus-visible') &&
-       !(mouse.matches && train.matches(':hover')) && !document.querySelector('dialog[open]')){
+    if(moving){
       distance=(distance+Math.min(now-last,60)*.068)%trackLength;
       place();
     }

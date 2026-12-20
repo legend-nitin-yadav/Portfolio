@@ -187,13 +187,13 @@ h1{font-size:min(19vw,112px);margin:12px 0}
 #sphere img[src^="artwork/"]{object-fit:contain;background:white}
 .train,.coach,.train-cars{position:fixed;left:0;top:0;z-index:6;offset-rotate:auto;filter:drop-shadow(0 1px 2px #0005)}
 .train{width:54px;height:40px;display:grid;place-items:center;transition:transform .25s ease,filter .25s ease}
-.train.is-expanded{transform:scale(1.45);filter:drop-shadow(0 5px 8px #0008)}
+.train.is-expanded{transform:scale(2.05);filter:drop-shadow(0 6px 10px #0009)}
 .train:hover{opacity:1}
 .train svg{width:54px;height:33px;stroke:none}
 .coach{width:44px;height:22px;pointer-events:none;margin:0;border:3px solid #17302c;border-top:5px solid #243d37;border-bottom:6px solid #ad4c32;border-radius:5px;background:repeating-linear-gradient(90deg,#17302c 0 3px,#ffe3a0 3px 9px)}
 .coach:after,.coach:before{content:'';position:absolute;top:14px;left:3px;background:#17201d;width:6px;height:6px;border:1px solid #e7bc78;border-radius:50%}
 .coach:after{left:auto;right:3px}
-.ticket{position:fixed;z-index:7;bottom:95px;left:50%;transform:translateX(-50%);width:min(310px,92vw);border:1px solid #a98e60;background:#fff9e9;border-radius:12px;padding:20px;box-shadow:0 12px 48px #0004}
+.ticket{position:fixed;z-index:7;bottom:95px;left:50%;transform:translateX(-50%);width:min(360px,92vw);border:2px solid #c9b992;background:linear-gradient(145deg,#fffdf4,#f0e7cf);border-radius:20px;padding:22px;box-shadow:0 18px 60px #0007}
 .ticket strong{font:30px Instrument}
 .ticket>button:first-of-type{float:right;font-size:24px;line-height:1.4;width:32px}
 .ticket nav{position:static;transform:none;justify-content:space-between;font-size:15px;border-block:1px dashed #a98e60;padding:16px 0;margin:14px 0}
@@ -201,7 +201,7 @@ h1{font-size:min(19vw,112px);margin:12px 0}
 .train-cars{z-index:5;pointer-events:none}
 .car{position:fixed;display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:42px;border:2px solid #21443e;border-radius:9px;background:#f5ddb0;color:#17302c;box-shadow:0 3px 8px #0004;offset-rotate:auto;pointer-events:auto;transform:scale(.8);transition:transform .25s ease,background .2s ease}
 .car:before{content:'';position:absolute;left:-9px;width:9px;border-top:3px solid #b64a30}.car b{font-size:9px;letter-spacing:.12em}.car span{font-size:12px;font-weight:700}.car:hover{background:#ebbd65;transform:scale(1.08)}
-.conductor{display:flex;align-items:center;gap:10px;padding-right:22px}.conductor-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#21443e;color:#f5ddb0;font-family:Instrument,serif;font-size:20px}.conductor strong{display:block;font-size:14px}.conductor small{display:block;color:#746951;margin-top:2px}.close-train{position:absolute;right:10px;top:10px;font-size:24px}.assistant-choices{display:grid;gap:8px;margin:17px 0}.assistant-choices button{padding:10px 12px;text-align:left;border:1px solid #d7c39b;border-radius:8px;background:#fffdf5}.assistant-choices button:hover{background:#f0d99f;opacity:1}
-@media(max-width:650px){.car{width:62px;height:38px}.car span{font-size:10px}.ticket{bottom:135px}.train.is-expanded{transform:scale(1.6)}}
+.conductor{display:flex;align-items:center;gap:12px;padding-right:22px}.conductor-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#21443e;color:#f5ddb0;border:3px solid #e6c783;font-family:Instrument,serif;font-size:25px;box-shadow:0 2px 0 #8d7042}.conductor strong{display:block;font:22px Instrument,serif}.conductor small{display:block;color:#746951;margin-top:2px}.close-train{position:absolute;right:12px;top:10px;font-size:24px}.assistant-choices{display:grid;gap:10px;margin:19px 0}.assistant-choices button{padding:13px 14px;text-align:left;border:1px solid #dfd4b8;border-radius:12px;background:#fffdf5;box-shadow:0 3px 10px #76623b18;font-size:15px}.assistant-choices button:hover{background:#f0d99f;opacity:1;transform:translateY(-1px)}
+@media(max-width:650px){.car{width:62px;height:38px}.car span{font-size:10px}.ticket{bottom:135px}.train.is-expanded{transform:scale(1.75)}}
 @media(max-width:800px){.intro .pill{display:flex;margin:15px auto 0;padding:10px 18px;font-size:14px}}
 #pause{font:13px DM,Arial,sans-serif}
