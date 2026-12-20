@@ -168,3 +168,16 @@ h1{font-size:min(19vw,112px);margin:12px 0}
 #gallery button img[src*="story"],#gallery button img[src*="show"]{aspect-ratio:16/9}
 #gallery button img[src*="art"],#gallery button img[src*="print"]{aspect-ratio:3/4}
 #gallery button img[src*="brand"],#gallery button img[src*="mark"]{aspect-ratio:1}
+.artwork{background:#141311;color:#faf8f1}
+.artwork figure{margin:0;min-width:0}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px}
+.compare figcaption{font-size:14px;padding:6px 0 14px}
+#redesign{color:#ebd4af}
+.compare img,#original a{aspect-ratio:16/9;width:100%;max-height:none;border-radius:5px}
+#original a{display:grid;place-items:center;background:#24231f}
+.close{z-index:1}
+@media(max-width:650px){
+  .compare{grid-template-columns:1fr;padding:12px;gap:8px}
+  .compare figcaption{padding:6px 0}
+  .compare figure{width:min(100%,45svh);margin:auto}
+}

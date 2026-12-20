@@ -13,15 +13,36 @@ function show(n) {
   index = (n + designs.length) % designs.length;
   const item = designs[index];
   const [file, title, audience, description, source] = item;
-  $('dialog img').src = 'assets/' + file + '.webp';
-  $('dialog img').alt = title;
+  $('#piece').src = 'assets/' + file + '.webp';
+  $('#piece').alt = title;
   $('#title').textContent = title;
   $('#kind').textContent = category(file) + ' · ' + label(item);
   $('#audience').textContent = 'Audience · ' + audience;
   $('dialog p').textContent = description;
-  $('.source').hidden = !source;
-  $('.source').href = 'https://www.youtube.com/watch?v=' + source;
-  $('.source').textContent = 'Original video';
+  const original = $('#original a');
+  original.replaceChildren();
+  $('#original').hidden = $('#redesign').hidden = $('.source').hidden = !source;
+  $('.artwork').classList.toggle('compare', Boolean(source));
+  if (source) {
+    original.href = $('.source').href = 'https://www.youtube.com/watch?v=' + source;
+    $('.source').textContent = 'Watch on YouTube';
+    const cover = new Image();
+    cover.alt = title + ' — original YouTube thumbnail';
+    const urls = [
+      'originals/' + source + '.jpg',
+      'https://i.ytimg.com/vi/' + source + '/maxresdefault.jpg',
+      'https://i.ytimg.com/vi/' + source + '/mqdefault.jpg'
+    ];
+    function loadCover() {
+      if (!original.contains(cover)) return;
+      if (urls.length) cover.src = urls.shift();
+      else original.textContent = 'View the original on YouTube ↗';
+    }
+    cover.onerror = loadCover;
+    cover.onload = () => { if (cover.naturalWidth < 300) loadCover(); };
+    original.append(cover);
+    loadCover();
+  }
   $('.hire').dataset.service = services[category(file)];
   $('#position').textContent = (index + 1) + ' / ' + designs.length;
   if (!modal.open) modal.showModal();
