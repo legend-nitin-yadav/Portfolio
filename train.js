@@ -36,7 +36,7 @@
     coach.style.offsetDistance=(distance-51+trackLength)%trackLength+'px';
   }
   function layout() {
-    const w=document.documentElement.clientWidth-40,h=innerHeight-40;
+    const w=document.documentElement.clientWidth-40,h=innerHeight-40-(document.getElementById("nl-badge-frame") ? 74 : 0);
     const r=Math.min(54,w/4,h/4);
     const path='path("M '+(20+r)+' '+(20+h)+' h '+(w-2*r)+' q '+r+' 0 '+r+' '+(-r)+' v '+(2*r-h)+' q 0 '+(-r)+' '+(-r)+' '+(-r)+' h '+(2*r-w)+' q '+(-r)+' 0 '+(-r)+' '+r+' v '+(h-2*r)+' q 0 '+r+' '+r+' '+r+' Z")';
     train.style.offsetPath=coach.style.offsetPath=path;
@@ -47,6 +47,8 @@
   }
   layout();
   addEventListener('resize',layout);
+  addEventListener("load", layout);
+  new MutationObserver(layout).observe(document.body, {childList:true});
   function toggle(open) {
     menu.hidden=!open;
     train.setAttribute('aria-expanded',String(open));
