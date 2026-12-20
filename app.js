@@ -1,19 +1,19 @@
 'use strict';
 const config = window.PORTFOLIO;
 const $ = selector => document.querySelector(selector);
-$('.linkedin').href = config.linkedin;
+if ($('.linkedin')) $('.linkedin').href = config.linkedin;
 const modal = $('dialog');
 const sphere = $('#sphere');
 let index = 0;
 const category = file => /^(brand|mark)/.test(file) ? 'Logos' :
   /^(story|video|show)/.test(file) ? 'Thumbnails' : 'Posters';
 const services = {Logos:'Logo design',Posters:'Poster design',Thumbnails:'YouTube thumbnails'};
-const label = item => item[4] ? 'Independent redesign' : /^(mark|art)/.test(item[0]) ? 'Reinterpretation' : 'Concept';
+const label = item => artwork[item[0]] ? 'Original work' : item[4] ? 'Independent redesign' : /^(mark|art)/.test(item[0]) ? 'Reinterpretation' : 'Concept';
 function show(n) {
   index = (n + designs.length) % designs.length;
   const item = designs[index];
   const [file, title, audience, description, source] = item;
-  $('#piece').src = 'assets/' + file + '.webp';
+  $('#piece').src = artwork[file] || 'assets/' + file + '.webp';
   $('#piece').alt = title;
   $('#title').textContent = title;
   $('#kind').textContent = category(file) + ' · ' + label(item);
@@ -44,6 +44,7 @@ function show(n) {
     loadCover();
   }
   $('.hire').dataset.service = services[category(file)];
+  if (!$('#service')) $('.hire').href = '/?service=' + encodeURIComponent(services[category(file)]) + '#contact';
   $('#position').textContent = (index + 1) + ' / ' + designs.length;
   if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
@@ -64,7 +65,7 @@ function card(i, globe) {
   image.alt = '';
   image.draggable = false;
   image.loading = globe ? 'eager' : 'lazy';
-  image.src = (globe ? 'mini/' : 'assets/') + file + '.webp';
+  image.src = artwork[file] || (globe ? 'mini/' : 'assets/') + file + '.webp';
   button.append(image);
   if (!globe) {
     button.innerHTML += '<h3>' + name + '</h3><small>' + category(file) + ' · ' + label(designs[i]) + '</small>';
@@ -92,13 +93,15 @@ filters.forEach(button => button.onclick = () => {
   filters.forEach(item => item.setAttribute('aria-pressed', item === button));
   render(button.textContent);
 });
-render('All');
+if ($('#gallery')) render('All');
 
+if (sphere) {
 // Latitude rings. Each panel sits tangent to the sphere.
 let yaw = -7, pitch = -6, drag, moved = false, hovering = false;
 let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tiles = [];
-[4,7,8,7,4].forEach((count,row) => {
+const extra = designs.length - 25;
+[3+(extra>2),6+(extra>0),7+(extra>4),6+(extra>1),3+(extra>3)].forEach((count,row) => {
   const latitude = (row - 2) * 35;
   for (let j=0; j<count; j++) {
     const i = tiles.length;
@@ -149,7 +152,7 @@ sphere.onpointerleave = () => hovering=false;
 $('#prev').onclick = () => { yaw -= 45; paint(); };
 $('#next').onclick = () => { yaw += 45; paint(); };
 function updatePlay() {
-  $('#pause').textContent = paused ? '▷' : 'Ⅱ';
+  $('#pause').textContent = paused ? 'Play' : 'II';
   $('#pause').setAttribute('aria-label', paused ? 'Play rotation' : 'Pause rotation');
 }
 $('#pause').onclick = () => { paused=!paused; updatePlay(); };
@@ -167,6 +170,10 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
+}
+if ($('#service')) {
+const requested = new URLSearchParams(location.search).get('service');
+if (Object.values(services).includes(requested)) $('#service').value = requested;
 document.querySelectorAll('[data-service],.hire').forEach(link => link.onclick = () => {
   $('#service').value = link.dataset.service;
   modal.close();
@@ -195,3 +202,5 @@ document.querySelector('#inquiry-form').addEventListener('submit', event => {
   status.append(fallback);
   window.open(url, '_blank', 'noopener,noreferrer');
 });
+
+}

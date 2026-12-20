@@ -1,3 +1,4 @@
+import "./artwork.mjs";
 // Cache the public video covers when available. Visitors can also load them directly.
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 const projects = await readFile('projects.js','utf8');
