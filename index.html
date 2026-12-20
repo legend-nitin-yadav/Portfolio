@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nitin Yadav — Web &amp; Graphic Designer</title>
-<meta name="description" content="Explore Nitin Yadav’s websites, posters and YouTube thumbnail redesigns. Try ExamDesk and discuss a project on WhatsApp.">
+<meta name="description" content="Explore Nitin Yadav’s websites, logos, posters and YouTube thumbnail redesigns. Try ExamDesk and discuss a project on WhatsApp.">
 <meta name="theme-color" content="#191815">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23191815'/%3E%3Ctext x='5' y='48' fill='white' font-family='serif' font-size='40'%3ENY%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
-<script defer src="config.js"></script><script defer src="app.js"></script>
+<script defer src="config.js"></script><script defer src="projects.js"></script><script defer src="app.js"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -20,22 +20,21 @@
 <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a></nav>
 <a class="pill outline" href="#contact">Let’s talk <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
 </header>
-<div class="wrap intro">
+<div class="wrap showcase"><div class="intro">
 <div class="label"><b></b> Available for work</div>
 <h1>Nitin <i>Yadav</i></h1>
-<p>Independent web &amp; graphic designer crafting<br class="wide"> websites, posters and YouTube thumbnails.</p>
+<p>Independent web &amp; graphic designer crafting<br class="wide"> websites, logos, posters and YouTube thumbnails.</p>
 <a class="pill" href="#work">View my work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M5 19H19V5"/></svg></a>
 </div>
-<div class="wrap base">
-<a class="label" href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V22M4 14 12 22 20 14"/></svg> Scroll to explore</a>
-<div class="controls"><span aria-live="polite" id="counter">01</span><em></em>03
-<button aria-label="Previous landscape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2M10 4 2 12 10 20"/></svg></button><button aria-label="Next landscape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M14 4 22 12 14 20"/></svg></button></div>
-</div>
+<div class="exhibit">
+<div id="sphere" role="group" aria-label="30 designs. Drag to rotate or select a design."></div>
+<div class="dial"><button id="prev" aria-label="Rotate left">‹</button><span>Drag to rotate · Tap to view</span><button id="next" aria-label="Rotate right">›</button><button id="pause" aria-label="Pause rotation">Ⅱ</button></div>
+</div></div>
 </section>
 <section class="wrap block" id="work">
 <div class="heading"><h2>Selected <i>work</i></h2>
 <div class="filters" role="group" aria-label="Project category">
-<button aria-pressed="true">All</button><button>Websites</button><button>Posters</button><button>Thumbnails</button>
+<button aria-pressed="true">All</button><button>Websites</button><button>Logos</button><button>Posters</button><button>Thumbnails</button>
 </div></div>
 <div id="gallery"></div>
 </section>
@@ -43,6 +42,7 @@
 <h2>Services</h2>
 <div class="rows">
 <a href="#contact" data-service="Website design &amp; development">Website design &amp; development <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
+<a href="#contact" data-service="Logo design">Logo design <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
 <a href="#contact" data-service="Poster design">Poster design <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
 <a href="#contact" data-service="YouTube thumbnails">YouTube thumbnails <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
 </div>
@@ -53,8 +53,8 @@
 <a class="link linkedin" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5H19V19"/></svg></a></div>
 </section>
 <section id="contact"><div class="wrap block split"><div><h2>Let’s <i>talk</i></h2><p>Tell me what you have in mind.</p></div>
-<form id="inquiry-form"><div class="form-row"><label>Your name <span>*</span><input name="name" autocomplete="name" placeholder="What should I call you?" maxlength="100" required></label><label>Brand / business<input name="business" autocomplete="organization" placeholder="Your brand’s name" maxlength="150"></label></div><label>What can I help you with? <span>*</span><select name="service" id="service" required><option value="">Choose a service</option><option>Website design & development</option><option>Poster design</option><option>YouTube thumbnails</option><option>Multiple services</option></select></label><div class="form-row"><label>Your budget <span>*</span><select name="budget" required><option value="">Select a range (INR)</option><option>Under ₹5,000</option><option>₹5,000–₹15,000</option><option>₹15,000–₹30,000</option><option>₹30,000–₹75,000</option><option>₹75,000+</option><option>Let’s discuss</option></select></label><label>Ideal timeline <span>*</span><select name="timeline" required><option value="">When do you need it?</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>1–3 months</option><option>I’m flexible</option></select></label></div><label>A little about your project <span>*</span><textarea name="brief" rows="4" minlength="15" maxlength="2500" placeholder="What are you creating? Share your goals, audience, deliverables, and any inspiration links…" required></textarea></label><button type="submit" class="button submit">Continue to WhatsApp <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button><p class="form-note">Opens WhatsApp with your project details. Review and tap Send.<br>This website doesn’t store your form responses.</p><p id="form-status" role="status"></p></form></div></section>
+<form id="inquiry-form"><div class="form-row"><label>Your name <span>*</span><input name="name" autocomplete="name" placeholder="What should I call you?" maxlength="100" required></label><label>Brand / business<input name="business" autocomplete="organization" placeholder="Your brand’s name" maxlength="150"></label></div><label>What can I help you with? <span>*</span><select name="service" id="service" required><option value="">Choose a service</option><option>Website design & development</option><option>Logo design</option><option>Poster design</option><option>YouTube thumbnails</option><option>Multiple services</option></select></label><div class="form-row"><label>Your budget <span>*</span><select name="budget" required><option value="">Select a range (INR)</option><option>Under ₹5,000</option><option>₹5,000–₹15,000</option><option>₹15,000–₹30,000</option><option>₹30,000–₹75,000</option><option>₹75,000+</option><option>Let’s discuss</option></select></label><label>Ideal timeline <span>*</span><select name="timeline" required><option value="">When do you need it?</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>1–3 months</option><option>I’m flexible</option></select></label></div><label>A little about your project <span>*</span><textarea name="brief" rows="4" minlength="15" maxlength="2500" placeholder="What are you creating? Share your goals, audience, deliverables, and any inspiration links…" required></textarea></label><button type="submit" class="button submit">Continue to WhatsApp <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button><p class="form-note">Opens WhatsApp with your project details. Review and tap Send.<br>This website doesn’t store your form responses.</p><p id="form-status" role="status"></p></form></div></section>
 </main>
 <footer class="wrap"><span>© Nitin Yadav</span><a href="#home">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V2M4 10 12 2 20 10"/></svg></a></footer>
-<dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><img alt=""><div class="details"><h3 id="title"></h3><p></p><a class="link source" target="_blank" rel="noopener"></a><a class="link hire" href="#contact">Start a similar project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5H19V19"/></svg></a></div></dialog>
+<dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><img alt=""><div class="details"><small id="kind"></small><h3 id="title"></h3><strong id="audience"></strong><p></p><a class="link source" target="_blank" rel="noopener"></a><a class="link hire" href="#contact">Start a similar project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5H19V19"/></svg></a><div class="step"><button id="before">Previous</button><span id="position"></span><button id="after">Next</button></div></div></dialog>
 </body></html>

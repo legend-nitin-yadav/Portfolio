@@ -123,3 +123,48 @@ h2{font-size:58px}
 #gallery button img{object-fit:cover;aspect-ratio:623/836}
 #gallery button img[src*="video"]{aspect-ratio:16/9}
 .web img{aspect-ratio:1366/850}
+.hero{background:#131310}
+#landscape{opacity:.35;filter:saturate(.55)}
+.showcase{display:grid;grid-template-columns:46% 54%;align-items:center;padding:32px 0 42px}
+h1{font-size:min(9vw,150px)}
+.intro p{max-width:510px}
+.exhibit{min-width:0}
+#sphere{width:min(100%,66vh,710px);margin:auto;aspect-ratio:1;position:relative;transform-style:preserve-3d;touch-action:none;user-select:none;cursor:grab}
+#sphere:active{cursor:grabbing}
+#sphere button{position:absolute;left:34.8%;top:37.75%;width:30.4%;height:24.5%;border-radius:6%;overflow:hidden;background:#1c1c17;box-shadow:0 4px 22px #0006}
+#sphere img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+#sphere button:hover img{filter:brightness(1.18)}
+.dial,.step{display:flex;gap:12px;align-items:center;justify-content:center;font-size:13px}
+.dial{margin-top:14px;color:#eee7dc}
+.dial button{border-radius:50%;width:38px;height:38px;border:1px solid #fff5;font:24px/1 Arial}
+#pause{font-size:14px}
+.step{justify-content:space-between;margin-top:18px;border-top:1px solid #dedacf;padding-top:12px}
+.step button{padding:8px}
+#kind{letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+#title{font:40px/1.15 Instrument;margin:5px 0 12px}
+#audience{display:block;font-weight:400;color:#795633;margin-bottom:5px}
+dialog img{max-height:51svh}
+#gallery button>img{aspect-ratio:1.15;object-fit:contain;border-radius:6px;background:#ebe9e3}
+#gallery button:hover img{transform:translateY(-4px)}
+.filters{flex-wrap:wrap}
+@media(max-width:1030px){.heading{flex-direction:column;align-items:start;gap:18px}.wide{display:none}.intro p{max-width:95%}}
+@media(max-width:800px){
+.showcase{display:block;padding:0 0 26px}
+.intro{padding:38px 0 20px;text-align:center}
+.intro .label{justify-content:center}
+h1{font-size:min(19vw,112px);margin:12px 0}
+.intro p{margin:0 auto 10px;max-width:390px}
+.intro .pill{display:none}
+#sphere{width:min(100%,480px)}
+.dial{font-size:12px;gap:7px}
+.filters button{padding:9px 7px}
+}
+
+#sphere [data-kind=Thumbnails]{height:17.1%;top:41.45%}
+#sphere [data-kind=Logos]{width:25%;left:37.5%}
+#sphere [data-kind=Posters]{width:21%;left:39.5%}
+#sphere [data-kind=Posters] img{object-position:center top}
+.intro p{text-wrap:balance}
+#gallery button img[src*="story"],#gallery button img[src*="show"]{aspect-ratio:16/9}
+#gallery button img[src*="art"],#gallery button img[src*="print"]{aspect-ratio:3/4}
+#gallery button img[src*="brand"],#gallery button img[src*="mark"]{aspect-ratio:1}

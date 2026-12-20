@@ -2,7 +2,7 @@
 
 Static site served from the repository root. Run locally with `python3 -m http.server 3000`. No build step is needed.
 
-ExamDesk links to the live exam portal. The three posters and three unofficial YouTube redesigns are AI-assisted portfolio concepts. The YouTube links point to the original videos. No endorsement or client relationship is implied.
+ExamDesk links to the live exam portal. The 30 artworks are AI-assisted concepts and reinterpretations. Edit their briefs in projects.js. Full designs live in assets and lightweight sphere previews in mini. The YouTube links point to the original videos. No endorsement or client relationship is implied.
 
 The inquiry form opens WhatsApp with a draft for the visitor to review. Edit contact details in config.js.
 

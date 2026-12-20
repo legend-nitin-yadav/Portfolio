@@ -2,59 +2,69 @@
 const config = window.PORTFOLIO;
 const $ = selector => document.querySelector(selector);
 $('.linkedin').href = config.linkedin;
-
-const scenes = ['summit', 'sea', 'desert'];
-let current = 0;
-document.querySelectorAll('.controls button').forEach((button, i) => {
-  button.onclick = () => {
-    current = (current + (i ? 1 : -1) + scenes.length) % scenes.length;
-    $('#landscape').src = 'assets/' + scenes[current] + '.webp';
-    $('#counter').textContent = '0' + (current + 1);
-  };
-});
-
-const projects = [
-  ['Apex Grand Prix', 'Posters', 'poster0', 'A motor racing poster built around a single diagonal. The blurred car cuts across the race number to suggest speed.'],
-  ['Muse', 'Posters', 'poster1', 'An editorial portrait study. The pleated collar echoes the fine strokes of the magazine title.'],
-  ['Phase', 'Posters', 'poster2', 'A live electronic music poster pairing a liquid chrome sculpture with a rigid grid of type.'],
-  ['ExamDesk', 'Websites', 'exam', 'Explore the live CUET and tuition exam platform. The entry screen separates students joining an exam from teachers signing in.', 'https://examdeskasoe.netlify.app/'],
-  ['Crazy XYZ', 'Thumbnails', 'video0', 'Driving Our Car Underwater', 'QWVKVcuEpBc'],
-  ['MR. INDIAN HACKER', 'Thumbnails', 'video1', '4×4 Flying Thar — Extreme Durability Test', 'DovUuXGK0t8'],
-  ['Fukra Insaan', 'Thumbnails', 'video2', 'Giving Triggered Insaan ₹2,50,000 to spend in one hour', '6IZOLbtuS1w']
-];
 const modal = $('dialog');
-function show([name, category, file, description, target]) {
-  const video = category === 'Thumbnails';
+const sphere = $('#sphere');
+let index = 0;
+const category = file => /^(brand|mark)/.test(file) ? 'Logos' :
+  /^(story|video|show)/.test(file) ? 'Thumbnails' : 'Posters';
+const services = {Logos:'Logo design',Posters:'Poster design',Thumbnails:'YouTube thumbnails'};
+const label = item => item[4] ? 'Independent redesign' : /^(mark|art)/.test(item[0]) ? 'Reinterpretation' : 'Concept';
+function show(n) {
+  index = (n + designs.length) % designs.length;
+  const item = designs[index];
+  const [file, title, audience, description, source] = item;
   $('dialog img').src = 'assets/' + file + '.webp';
-  $('dialog img').alt = video ? description : name;
-  $('#title').textContent = name;
-  $('dialog p').textContent = video ? 'Independent redesign for “' + description + '”. No creator affiliation.' : description;
-  $('.source').hidden = !target;
-  $('.source').href = video ? 'https://www.youtube.com/watch?v=' + target : target || '#';
-  $('.source').innerHTML = video ? 'Original on YouTube <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5H19V19"/></svg>' : 'Open live demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5H19V19"/></svg>';
-  $('.hire').dataset.service = video ? 'YouTube thumbnails' : target ? 'Website design & development' : 'Poster design';
-  modal.showModal();
+  $('dialog img').alt = title;
+  $('#title').textContent = title;
+  $('#kind').textContent = category(file) + ' · ' + label(item);
+  $('#audience').textContent = 'Audience · ' + audience;
+  $('dialog p').textContent = description;
+  $('.source').hidden = !source;
+  $('.source').href = 'https://www.youtube.com/watch?v=' + source;
+  $('.source').textContent = 'Original video';
+  $('.hire').dataset.service = services[category(file)];
+  $('#position').textContent = (index + 1) + ' / ' + designs.length;
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
 }
 $('.close').onclick = () => modal.close();
 modal.onclick = e => { if (e.target === modal) modal.close(); };
+$('#before').onclick = () => show(index - 1);
+$('#after').onclick = () => show(index + 1);
+modal.onkeydown = e => {
+  if(e.key === 'ArrowLeft') show(index - 1);
+  if(e.key === 'ArrowRight') show(index + 1);
+};
+function card(i, globe) {
+  const [file, name] = designs[i];
+  const button = document.createElement('button');
+  button.setAttribute('aria-label', name);
+  const image = new Image();
+  image.alt = '';
+  image.draggable = false;
+  image.loading = globe ? 'eager' : 'lazy';
+  image.src = (globe ? 'mini/' : 'assets/') + file + '.webp';
+  button.append(image);
+  if (!globe) {
+    button.innerHTML += '<h3>' + name + '</h3><small>' + category(file) + ' · ' + label(designs[i]) + '</small>';
+    button.onclick = () => show(i);
+  }
+  return button;
+}
 function render(filter) {
   $('#gallery').replaceChildren();
-  projects.forEach(project => {
-    const [name, category, file, description, target] = project;
-    if (filter !== 'All' && category !== filter) return;
-    const web = category === 'Websites';
-    const card = document.createElement(web ? 'a' : 'button');
-    if (web) {
-      card.href = target;
-      card.target = '_blank';
-      card.rel = 'noopener';
-      card.className = 'web';
-    } else card.onclick = () => show(project);
-    const tag = web ? 'Website · Open live demo' : target ? 'Thumbnail · Independent redesign' : 'Poster · Concept';
-    card.innerHTML = `<div><img loading="lazy" src="assets/${file}.webp" alt=""></div><h3>${name} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5H19V19"/></svg></h3><small>${tag}</small>`;
-    if (web) card.setAttribute('aria-label', 'Open ExamDesk live demo — CUET and tuition exams');
-    $('#gallery').append(card);
+  designs.forEach(([file], i) => {
+    if (filter === 'All' || category(file) === filter) $('#gallery').append(card(i,false));
   });
+  if (filter === 'All' || filter === 'Websites') {
+    const web = document.createElement('a');
+    web.className = 'web';
+    web.href = 'https://examdeskasoe.netlify.app/';
+    web.target = '_blank';
+    web.rel = 'noopener';
+    web.innerHTML = '<div><img src="assets/exam.webp" loading="lazy" alt=""></div><h3>ExamDesk</h3><small>CUET and tuition exams · Open live demo</small>';
+    $('#gallery').insertBefore(web,$('#gallery').children[3] || null);
+  }
 }
 const filters = document.querySelectorAll('.filters button');
 filters.forEach(button => button.onclick = () => {
@@ -62,6 +72,80 @@ filters.forEach(button => button.onclick = () => {
   render(button.textContent);
 });
 render('All');
+
+// Latitude rings. Each panel sits tangent to the sphere.
+let yaw = -7, pitch = -6, drag, moved = false, hovering = false;
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tiles = [];
+[4,7,8,7,4].forEach((count,row) => {
+  const latitude = (row - 2) * 35;
+  for (let j=0; j<count; j++) {
+    const i = tiles.length;
+    const slot = i === 11 ? 6 : i === 6 ? 11 : i;
+    const button = card(slot,true);
+    button.dataset.kind = category(designs[slot][0]);
+    const longitude = 360 * (j + (row % 2)/2) / count;
+    button.onclick = e => { if (!moved || !e.detail) show(slot); };
+    button.onfocus = () => {
+      if (button.matches(':focus-visible')) { yaw = -longitude; pitch = -latitude; paint(); }
+    };
+    tiles.push({button,longitude,latitude});
+    sphere.append(button);
+  }
+});
+const rad = Math.PI/180;
+function paint() {
+  const size = sphere.clientWidth;
+  sphere.style.perspective = size*2.6 + 'px';
+  for(const {button,longitude,latitude} of tiles) {
+    const a = longitude + yaw;
+    const z = Math.cos(pitch*rad)*Math.cos(latitude*rad)*Math.cos(a*rad)-Math.sin(pitch*rad)*Math.sin(latitude*rad);
+    button.style.transform = 'rotateX('+pitch+'deg) rotateY('+a+'deg) rotateX('+latitude+'deg) translateZ('+size*.438+'px)';
+    button.style.opacity = z < 0 ? .17 : .68+.32*z;
+    button.style.pointerEvents = z < .04 ? 'none' : 'auto';
+  }
+}
+new ResizeObserver(paint).observe(sphere);
+sphere.onpointerdown = e => {
+  if (!e.isPrimary) return;
+  moved = false;
+  drag = {x:e.clientX,y:e.clientY,yaw,pitch};
+};
+sphere.onpointermove = e => {
+  if (!drag || !e.isPrimary) return;
+  const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+  if (!moved && Math.hypot(dx,dy)<6) return;
+  moved = true;
+  sphere.setPointerCapture(e.pointerId);
+  yaw = drag.yaw + dx*130/sphere.clientWidth;
+  pitch = Math.max(-80,Math.min(80,drag.pitch - dy*105/sphere.clientWidth));
+  paint();
+};
+window.addEventListener('pointerup',()=>drag=null);
+sphere.onpointercancel = () => drag=null;
+sphere.onpointerenter = e => hovering = e.pointerType==='mouse';
+sphere.onpointerleave = () => hovering=false;
+$('#prev').onclick = () => { yaw -= 45; paint(); };
+$('#next').onclick = () => { yaw += 45; paint(); };
+function updatePlay() {
+  $('#pause').textContent = paused ? '▷' : 'Ⅱ';
+  $('#pause').setAttribute('aria-label', paused ? 'Play rotation' : 'Pause rotation');
+}
+$('#pause').onclick = () => { paused=!paused; updatePlay(); };
+updatePlay();
+let last = 0, visible = true;
+new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(sphere);
+function tick(now) {
+  if(now-last>32) {
+    if(visible && !paused && !drag && !hovering && !modal.open && !sphere.querySelector(':focus-visible')) {
+      yaw += Math.min(60,now-last)*.005;
+      paint();
+    }
+    last = now;
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
 document.querySelectorAll('[data-service],.hire').forEach(link => link.onclick = () => {
   $('#service').value = link.dataset.service;
   modal.close();
