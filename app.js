@@ -68,7 +68,7 @@ function card(i, globe) {
   image.src = artwork[file] || (globe ? 'mini/' : 'assets/') + file + '.webp';
   button.append(image);
   if (!globe) {
-    button.innerHTML += '<h3>' + name + '</h3><small>' + category(file) + ' · ' + label(designs[i]) + '</small>';
+    const title=document.createElement('h3'); title.textContent=name; const meta=document.createElement('small'); meta.textContent=category(file)+' · '+label(designs[i]); button.append(title,meta);
     button.onclick = () => show(i);
   }
   return button;
@@ -100,12 +100,13 @@ if (sphere) {
 let yaw = -7, pitch = -6, drag, moved = false, hovering = false;
 let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tiles = [];
-const extra = designs.length - 25;
-[3+(extra>2),6+(extra>0),7+(extra>4),6+(extra>1),3+(extra>3)].forEach((count,row) => {
+const total = Math.min(designs.length,30);
+const rows = Array.from({length:5}, (_,i) => Math.floor(total/5)+(i < total%5 ? 1 : 0));
+rows.forEach((count,row) => {
   const latitude = (row - 2) * 35;
   for (let j=0; j<count; j++) {
     const i = tiles.length;
-    const slot = i === 11 ? 6 : i === 6 ? 11 : i;
+    const slot = i;
     const button = card(slot,true);
     button.dataset.kind = category(designs[slot][0]);
     const longitude = 360 * (j + (row % 2)/2) / count;
